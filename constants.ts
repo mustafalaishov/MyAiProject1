@@ -1,0 +1,13 @@
+export const LOCALES = ["az", "ka", "ru"] as const;
+export type Locale = (typeof LOCALES)[number];
+export const DEFAULT_LOCALE: Locale = "az";
+export const REGIONS = ["marneuli","bolnisi","gardabani","rustavi","dmanisi","tetritskaro","tsalka","tbilisi","other"] as const;
+export const CATEGORIES = ["vehicles","realestate","electronics","home","fashion","kids","services","jobs","other"] as const;
+export const TYPES = ["SALE", "WANTED"] as const;
+export const CONDITIONS = ["NEW", "LIKE_NEW", "USED"] as const;
+export const CURRENCIES = ["GEL", "USD"] as const;
+export const SORTS = ["newest", "oldest", "price_asc", "price_desc"] as const;
+export const PAGE_SIZE = 12;
+export const MAX_IMAGES = 10;
+export const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
+export const isLocale = (v: string): v is Locale => (LOCALES as readonly string[]).includes(v);
